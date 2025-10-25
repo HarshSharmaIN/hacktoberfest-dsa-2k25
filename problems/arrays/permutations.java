@@ -1,30 +1,37 @@
+import java.util.ArrayList;
+import java.util.List;
+
 class Solution {
-    public List<List<Integer>> permute(int[] nums){
+
+    // Main function to generate permutations
+    public List<List<Integer>> permute(int[] nums) {
         List<List<Integer>> ans = new ArrayList<>();
-        recurPermute(0,nums,ans);
+        recurPermute(0, nums, ans); // Start recursion from index 0
         return ans;
     }
 
-
-
-    private void recurPermute(int idx, int[] nums, List<List<Integer>> ans){
-        if(idx == nums.length){
+    // Recursive helper function
+    private void recurPermute(int idx, int[] nums, List<List<Integer>> ans) {
+        // Base case: if index reaches the length, add current permutation to answer
+        if (idx == nums.length) {
             List<Integer> ds = new ArrayList<>();
-            for(int i = 0; i < nums.length; i++){
-                ds.add(nums[i]);
+            for (int num : nums) {
+                ds.add(num);
             }
             ans.add(new ArrayList<>(ds));
             return;
         }
 
-        for(int i = idx; i < nums.length; i++){
-            swap(i,idx,nums);
-            recurPermute(idx + 1, nums,ans);
-            swap(i,idx,nums);
+        // Swap each element with the current index and recurse
+        for (int i = idx; i < nums.length; i++) {
+            swap(i, idx, nums);            // Swap to create a new permutation
+            recurPermute(idx + 1, nums, ans); // Recurse for next index
+            swap(i, idx, nums);            // Backtrack to previous state
         }
     }
 
-    private void swap(int i, int j, int[] nums){
+    // Swap helper function
+    private void swap(int i, int j, int[] nums) {
         int temp = nums[i];
         nums[i] = nums[j];
         nums[j] = temp;
