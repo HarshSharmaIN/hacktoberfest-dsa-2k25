@@ -1,3 +1,4 @@
+// Node class represents each node in the circular linked list
 class Node {
     int data;
     Node next;
@@ -8,6 +9,7 @@ class Node {
     }
 }
 
+// CircularLinkedList class
 class CircularLinkedList {
     private Node last;  // pointer to the last node
 
@@ -15,7 +17,7 @@ class CircularLinkedList {
         last = null;
     }
 
-    // Insert at the end
+    // Insert a node at the end
     public void insert(int value) {
         Node newNode = new Node(value);
 
@@ -29,7 +31,7 @@ class CircularLinkedList {
         }
     }
 
-    // Delete a node
+    // Delete a node by value
     public void remove(int value) {
         if (last == null) {
             System.out.println("List is empty!");
@@ -42,7 +44,7 @@ class CircularLinkedList {
         do {
             if (curr.data == value) {
                 if (curr == last && curr.next == last) {
-                    // Only one node
+                    // Only one node in the list
                     last = null;
                 } else {
                     prev.next = curr.next;
@@ -60,14 +62,14 @@ class CircularLinkedList {
         System.out.println("Value " + value + " not found.");
     }
 
-    // Display the list
+    // Display the circular linked list
     public void display() {
         if (last == null) {
             System.out.println("List is empty!");
             return;
         }
 
-        Node temp = last.next; // head node
+        Node temp = last.next; // start from head
         do {
             System.out.print(temp.data + " ");
             temp = temp.next;
@@ -76,10 +78,12 @@ class CircularLinkedList {
     }
 }
 
+// Main class to test CircularLinkedList
 public class Main {
     public static void main(String[] args) {
         CircularLinkedList cll = new CircularLinkedList();
 
+        // Insert nodes
         cll.insert(10);
         cll.insert(20);
         cll.insert(30);
@@ -88,6 +92,7 @@ public class Main {
         System.out.print("Circular Linked List: ");
         cll.display();
 
+        // Delete nodes
         cll.remove(20);
         System.out.print("After deleting 20: ");
         cll.display();

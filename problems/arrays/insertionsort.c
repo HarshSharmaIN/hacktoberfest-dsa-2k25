@@ -3,17 +3,20 @@
 // Function to perform insertion sort
 void insertionSort(int arr[], int n) {
     int i, key, j;
+
+    // Traverse from the second element to the end
     for (i = 1; i < n; i++) {
-        key = arr[i]; // Element to be inserted into the sorted part
-        j = i - 1;   // Index of the last element in the sorted part
+        key = arr[i];   // Element to be inserted
+        j = i - 1;      // Index of the last element in the sorted part
 
         // Move elements of arr[0..i-1], that are greater than key,
-        // to one position ahead of their current position
+        // one position ahead to make space for key
         while (j >= 0 && arr[j] > key) {
             arr[j + 1] = arr[j];
             j = j - 1;
         }
-        arr[j + 1] = key; // Place the key at its correct position
+
+        arr[j + 1] = key; // Place key at its correct position
     }
 }
 
@@ -25,10 +28,10 @@ void printArray(int arr[], int n) {
     printf("\n");
 }
 
-// Main function to test the insertion sort
+// Main function to test insertion sort
 int main() {
     int arr[] = {12, 11, 13, 5, 6};
-    int n = sizeof(arr) / sizeof(arr[0]); // Calculate the size of the array
+    int n = sizeof(arr) / sizeof(arr[0]); // Calculate size of the array
 
     printf("Original array: ");
     printArray(arr, n);
